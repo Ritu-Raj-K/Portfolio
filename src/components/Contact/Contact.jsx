@@ -29,10 +29,10 @@ const EMAIL_ADDRESS = 'riturajkumar.dev@gmail.com';
 
 /* ── Social links ───────────────────────────────── */
 const socials = [
-  { icon: FaGithub, href: 'https://github.com/Ritu-Raj-K', label: 'GitHub', color: '#f8fafc' },
-  { icon: FaLinkedin, href: 'https://www.linkedin.com/in/ritu-raj-k/', label: 'LinkedIn', color: '#38bdf8' },
-  { icon: SiLeetcode, href: 'https://leetcode.com/u/Ritu-Raj-K/', label: 'LeetCode', color: '#fbbf24' },
-  { icon: FaXTwitter, href: 'https://x.com/Raj_Ritu_Kumar', label: 'X (Twitter)', color: '#e2e8f0' },
+  { icon: FaGithub, href: 'https://github.com/Ritu-Raj-K', label: 'GitHub', color: '#f5f2eb' },
+  { icon: FaLinkedin, href: 'https://www.linkedin.com/in/ritu-raj-k/', label: 'LinkedIn', color: '#d4a853' },
+  { icon: SiLeetcode, href: 'https://leetcode.com/u/Ritu-Raj-K/', label: 'LeetCode', color: '#d4a853' },
+  { icon: FaXTwitter, href: 'https://x.com/Raj_Ritu_Kumar', label: 'X (Twitter)', color: '#ddd6ca' },
   { icon: FaInstagram, href: 'https://www.instagram.com/raj.ritu.kumar', label: 'Instagram', color: '#f472b6' },
 ];
 

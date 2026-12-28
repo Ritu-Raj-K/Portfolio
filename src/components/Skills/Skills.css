@@ -6,7 +6,7 @@
 }
 
 .skills .section-title span {
-  background: linear-gradient(110deg, #e8eef6 0%, #7dd3fc 55%, #38bdf8 100%);
+  background: linear-gradient(110deg, #faf7f0 0%, #e8c982 55%, #c99a3f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -26,7 +26,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 12px;
-  background: rgba(15, 17, 26, 0.65);
+  background: rgba(22, 22, 20, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: var(--text-secondary);
   font-size: 0.76rem;
@@ -36,13 +36,13 @@
 
 .skills__tab:hover {
   border-color: rgba(255, 255, 255, 0.2);
-  color: #f8fafc;
+  color: #f5f2eb;
 }
 
 .skills__tab--active {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #38bdf8;
+  background: rgba(212, 168, 83, 0.1);
+  border-color: rgba(212, 168, 83, 0.45);
+  color: #d4a853;
 }
 
 .skills__tab-count {
@@ -54,8 +54,8 @@
 }
 
 .skills__tab--active .skills__tab-count {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.14);
+  color: #d4a853;
+  background: rgba(212, 168, 83, 0.14);
 }
 
 /* ─── Entrance Animation ────────────────────────── */
@@ -84,15 +84,15 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  background: rgba(15, 17, 26, 0.68);
+  background: rgba(22, 22, 20, 0.68);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 2px solid rgba(56, 189, 248, 0.45);
+  border-top: 2px solid rgba(212, 168, 83, 0.45);
   transition: border-color 0.25s ease;
 }
 
 .skills__group:hover {
   border-color: rgba(255, 255, 255, 0.16);
-  border-top-color: #38bdf8;
+  border-top-color: #d4a853;
 }
 
 .skills__group-head {
@@ -118,16 +118,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  color: #38bdf8;
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+  color: #d4a853;
 }
 
 .skills__group-title {
   font-family: var(--font-heading);
   font-size: 0.9rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f5f2eb;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -143,7 +143,7 @@
 }
 
 .skills__group-count:hover {
-  color: #38bdf8;
+  color: #d4a853;
 }
 
 .skills__group-list {
@@ -161,14 +161,14 @@
   border: 1px solid rgba(255, 255, 255, 0.07);
   font-size: 0.72rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: #c7bfb2;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .skills__chip:hover {
   border-color: rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
+  color: #f5f2eb;
 }
 
 .skills__chip svg {
@@ -187,9 +187,9 @@
   gap: 12px;
   padding: 12px 16px;
   margin-bottom: 14px;
-  background: rgba(15, 17, 26, 0.65);
+  background: rgba(22, 22, 20, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 2px solid #38bdf8;
+  border-left: 2px solid #d4a853;
 }
 
 .skills__detail-info {
@@ -210,7 +210,7 @@
   font-family: var(--font-heading);
   font-size: 0.96rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f5f2eb;
 }
 
 .skills__detail-stats {
@@ -222,7 +222,7 @@
 }
 
 .skills__detail-stats strong {
-  color: #38bdf8;
+  color: #d4a853;
   font-weight: 700;
 }
 
@@ -241,7 +241,7 @@
 /* ─── Skill Card ────────────────────────────────── */
 .skill-card {
   padding: 14px 16px;
-  background: rgba(15, 17, 26, 0.72);
+  background: rgba(22, 22, 20, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.09);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -279,7 +279,7 @@
 .skill-card__name {
   font-weight: 600;
   font-size: 0.84rem;
-  color: #f8fafc;
+  color: #f5f2eb;
   line-height: 1.25;
   word-break: break-word;
 }
@@ -296,7 +296,7 @@
 .skill-card__pct {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: #c7bfb2;
   font-family: var(--font-heading);
   flex-shrink: 0;
 }

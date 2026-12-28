@@ -11,7 +11,7 @@
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, rgba(167, 139, 250, 0.04) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(212, 168, 83, 0.05) 0%, rgba(201, 137, 91, 0.04) 45%, transparent 70%);
   filter: blur(110px);
   top: 40%;
   left: 50%;
@@ -30,7 +30,7 @@
 }
 
 .experience .section-title span {
-  background: linear-gradient(110deg, #e8eef6 0%, #7dd3fc 55%, #38bdf8 100%);
+  background: linear-gradient(110deg, #faf7f0 0%, #e8c982 55%, #c99a3f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -42,7 +42,7 @@
   margin: 0 auto 28px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: rgba(15, 17, 26, 0.65);
+  background: rgba(22, 22, 20, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
@@ -64,11 +64,11 @@
   font-size: 1.45rem;
   font-weight: 900;
   line-height: 1.05;
-  color: #f8fafc;
+  color: #f5f2eb;
 }
 
 .exp-stat-unit {
-  color: #38bdf8;
+  color: #d4a853;
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -100,8 +100,8 @@
   width: 1px;
   background: linear-gradient(
     to bottom,
-    rgba(56, 189, 248, 0.45),
-    rgba(167, 139, 250, 0.35),
+    rgba(212, 168, 83, 0.45),
+    rgba(201, 137, 91, 0.35),
     rgba(255, 255, 255, 0.08)
   );
 }
@@ -127,17 +127,17 @@
   width: 32px;
   height: 32px;
   background: #0d0f17;
-  border: 1px solid var(--card-accent, #38bdf8);
+  border: 1px solid var(--card-accent, #d4a853);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--card-accent, #38bdf8);
+  color: var(--card-accent, #d4a853);
   z-index: 2;
   transition: background 0.25s ease;
 }
 
 .exp-item:hover .exp-item__node {
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(212, 168, 83, 0.1);
 }
 
 /* ─── Card ──────────────────────────────────── */
@@ -146,9 +146,9 @@
   flex-direction: column;
   gap: 14px;
   padding: 20px 22px;
-  background: rgba(15, 17, 26, 0.72);
+  background: rgba(22, 22, 20, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 2px solid var(--card-accent, #38bdf8);
+  border-left: 2px solid var(--card-accent, #d4a853);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -156,7 +156,7 @@
 
 .exp-item__card:hover {
   border-color: rgba(255, 255, 255, 0.16);
-  border-left-color: var(--card-accent, #38bdf8);
+  border-left-color: var(--card-accent, #d4a853);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
@@ -199,7 +199,7 @@
   text-transform: uppercase;
   letter-spacing: 0.09em;
   padding: 2px 8px;
-  color: var(--card-accent, #38bdf8);
+  color: var(--card-accent, #d4a853);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.03);
 }
@@ -214,7 +214,7 @@
   font-family: var(--font-heading);
   font-size: 1.16rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: #f5f2eb;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
@@ -231,7 +231,7 @@
   gap: 6px;
   font-size: 0.74rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #c7bfb2;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.09);
   padding: 5px 10px;
@@ -240,7 +240,7 @@
 }
 
 .exp-item__date svg {
-  color: var(--card-accent, #38bdf8);
+  color: var(--card-accent, #d4a853);
 }
 
 /* Key Project Strip */
@@ -252,17 +252,17 @@
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 0.8rem;
-  color: #e2e8f0;
+  color: #ddd6ca;
   line-height: 1.4;
 }
 
 .exp-item__project svg {
-  color: var(--card-accent, #38bdf8);
+  color: var(--card-accent, #d4a853);
   flex-shrink: 0;
 }
 
 .exp-item__project strong {
-  color: var(--card-accent, #38bdf8);
+  color: var(--card-accent, #d4a853);
   font-weight: 700;
 }
 
@@ -289,7 +289,7 @@
   top: 0.65em;
   width: 6px;
   height: 1.5px;
-  background: var(--card-accent, #38bdf8);
+  background: var(--card-accent, #d4a853);
 }
 
 /* Footer */
@@ -312,7 +312,7 @@
 .exp-item__tech-tag {
   font-size: 0.68rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #c7bfb2;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 2px 8px;
@@ -325,7 +325,7 @@
   background: none;
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--card-accent, #38bdf8);
+  color: var(--card-accent, #d4a853);
   padding: 2px 0;
   white-space: nowrap;
   transition: transform 0.2s ease, opacity 0.2s ease;

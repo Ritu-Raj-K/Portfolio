@@ -19,7 +19,7 @@ const experienceData = [
     duration: 'Jun 29, 2026 – Aug 31, 2026',
     mode: 'Virtual · 9 Weeks · Batch 1',
     project: 'ContractIQ — Intelligent Contract Analysis & Proactive Obligation Tracking System',
-    accent: '#38bdf8',
+    accent: '#d4a853',
     badge: 'Completed',
     points: [
       'Built ContractIQ end-to-end using Python, FastAPI, React.js, PostgreSQL, and SQLAlchemy with secure JWT authentication and role-based access control (RBAC).',
@@ -40,7 +40,7 @@ const experienceData = [
     duration: 'May 14, 2026 – Jun 26, 2026',
     mode: 'Virtual · 6 Weeks',
     project: 'Sustainability AI Solution — RAG & IBM Granite Models',
-    accent: '#a78bfa',
+    accent: '#c9895b',
     badge: 'Certified',
     points: [
       'Applied Machine Learning, Generative AI, and Retrieval-Augmented Generation (RAG) frameworks to real-world sustainability challenges, improving context retrieval accuracy by 25% in test environments.',

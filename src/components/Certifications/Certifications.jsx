@@ -4,11 +4,11 @@ import { certificationsList } from '../../data/certifications';
 import './Certifications.css';
 
 const categoryAccent = {
-  Internship: '#38bdf8',
-  Hackathon: '#a78bfa',
-  Course: '#34d399',
-  Competition: '#fbbf24',
-  Assessment: '#60a5fa',
+  Internship: '#d4a853',
+  Hackathon: '#c9895b',
+  Course: '#5fae83',
+  Competition: '#d4a853',
+  Assessment: '#e8c982',
 };
 
 const uniqueCategories = ['All', ...new Set(certificationsList.map((c) => c.category))];
@@ -20,7 +20,7 @@ const resolveImg = (path) => {
 
 const CertCard = ({ cert, index, onPreview }) => {
   const [imgError, setImgError] = useState(false);
-  const accent = categoryAccent[cert.category] || cert.color || '#38bdf8';
+  const accent = categoryAccent[cert.category] || cert.color || '#d4a853';
   const imgSrc = resolveImg(cert.image);
   const cardNum = String(index + 1).padStart(2, '0');
 
@@ -108,7 +108,7 @@ const CertModal = ({ cert, onClose }) => {
   }, [onClose]);
 
   if (!cert) return null;
-  const accent = categoryAccent[cert.category] || cert.color || '#38bdf8';
+  const accent = categoryAccent[cert.category] || cert.color || '#d4a853';
   const imgSrc = resolveImg(cert.image);
 
   return (

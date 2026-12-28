@@ -2,34 +2,34 @@
 
 /* ─── CSS Variables ─────────────────────────────── */
 :root {
-  --bg-base: #0a0a0f;
-  --bg-surface: rgba(255, 255, 255, 0.04);
-  --bg-surface-hover: rgba(255, 255, 255, 0.08);
+  --bg-base: #0d0d0c;
+  --bg-surface: rgba(255, 255, 255, 0.035);
+  --bg-surface-hover: rgba(255, 255, 255, 0.07);
   --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.2);
+  --border-hover: rgba(255, 255, 255, 0.18);
 
-  --accent-cyan: #00d4ff;
-  --accent-purple: #7c3aed;
-  --accent-pink: #ec4899;
-  --accent-green: #10b981;
+  --accent-cyan: #d4a853;
+  --accent-purple: #c9895b;
+  --accent-pink: #78716c;
+  --accent-green: #4d966e;
 
-  --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #7c3aed 50%, #ec4899 100%);
-  --gradient-cyan-purple: linear-gradient(135deg, #00d4ff, #7c3aed);
-  --gradient-purple-pink: linear-gradient(135deg, #7c3aed, #ec4899);
-  --gradient-text: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ec4899 100%);
+  --gradient-primary: linear-gradient(135deg, #d4a853 0%, #b88a35 100%);
+  --gradient-cyan-purple: linear-gradient(135deg, #d4a853 0%, #b88a35 100%);
+  --gradient-purple-pink: linear-gradient(135deg, #c9895b 0%, #d4a853 100%);
+  --gradient-text: linear-gradient(110deg, #faf7f0 0%, #e8c982 55%, #c99a3f 100%);
 
-  --text-primary: #f0f0f5;
-  --text-secondary: #a0a0b0;
-  --text-muted: #606070;
+  --text-primary: #f5f2eb;
+  --text-secondary: #a8a29e;
+  --text-muted: #78716c;
 
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-blur: blur(20px);
+  --glass-bg: rgba(22, 22, 20, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-blur: blur(18px);
 
-  --shadow-glow-cyan: 0 0 30px rgba(0, 212, 255, 0.3);
-  --shadow-glow-purple: 0 0 30px rgba(124, 58, 237, 0.3);
-  --shadow-glow-pink: 0 0 30px rgba(236, 72, 153, 0.3);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow-cyan: 0 0 24px rgba(212, 168, 83, 0.18);
+  --shadow-glow-purple: 0 0 24px rgba(201, 137, 91, 0.16);
+  --shadow-glow-pink: 0 0 24px rgba(168, 162, 158, 0.15);
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.42);
 
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -76,7 +76,7 @@ body {
 
 /* ─── Selection ─────────────────────────────────── */
 ::selection {
-  background: rgba(0, 212, 255, 0.2);
+  background: rgba(212, 168, 83, 0.18);
   color: var(--text-primary);
 }
 
@@ -132,8 +132,8 @@ input, textarea {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent-cyan);
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid rgba(212, 168, 83, 0.22);
   padding: 6px 16px;
   border-radius: var(--radius-full);
   margin-bottom: 16px;
@@ -196,23 +196,23 @@ input, textarea {
   font-weight: 600;
   font-family: var(--font-body);
   background: var(--gradient-cyan-purple);
-  color: #fff;
+  color: #0d0d0c;
   transition: var(--transition-base);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.14);
+  box-shadow: 0 2px 12px rgba(212, 168, 83, 0.18);
 }
 
 .btn-primary::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.14);
   opacity: 0;
   transition: var(--transition-fast);
 }
 
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 212, 255, 0.25); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 168, 83, 0.28); }
 .btn-primary:hover::before { opacity: 1; }
 
 .btn-secondary {
@@ -234,7 +234,7 @@ input, textarea {
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
   transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(212, 168, 83, 0.16);
 }
 
 /* ─── Animations ────────────────────────────────── */
@@ -259,8 +259,8 @@ input, textarea {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+  0%, 100% { box-shadow: 0 0 10px rgba(95, 174, 131, 0.35); }
+  50% { box-shadow: 0 0 18px rgba(95, 174, 131, 0.6); }
 }
 
 @keyframes rotate-slow {

@@ -32,14 +32,14 @@ const expertiseData = [
     icon: FaGlobe,
     title: 'Full-Stack Web',
     subtitle: 'MERN · Python & FastAPI',
-    accentColor: '#38bdf8',
+    accentColor: '#d4a853',
     description:
       'Architecting responsive, production-ready web platforms with secure REST APIs, relational/NoSQL databases, and scalable cloud deployments.',
     techStack: [
       { icon: FaReact, name: 'React', color: '#61DAFB' },
       { icon: FaNodeJs, name: 'Node.js', color: '#68a063' },
       { icon: SiFastapi, name: 'FastAPI', color: '#009688' },
-      { icon: SiPostgresql, name: 'PostgreSQL', color: '#60a5fa' },
+      { icon: SiPostgresql, name: 'PostgreSQL', color: '#e8c982' },
     ],
     capabilities: [
       'RESTful API Design',
@@ -57,7 +57,7 @@ const expertiseData = [
     icon: FaMobileAlt,
     title: 'Mobile Engineering',
     subtitle: 'Android (Java/XML) · Flutter',
-    accentColor: '#34d399',
+    accentColor: '#5fae83',
     description:
       'Building reliable native Android and cross-platform Flutter applications with real-time Firebase sync, offline persistence, and clean UX.',
     techStack: [
@@ -82,14 +82,14 @@ const expertiseData = [
     icon: FaRobot,
     title: 'AI / ML Systems',
     subtitle: 'Predictive ML · RAG & LLMs',
-    accentColor: '#a78bfa',
+    accentColor: '#c9895b',
     description:
       'Designing intelligent applications powered by supervised ML, computer vision, and RAG frameworks — deployed end-to-end via fast web APIs.',
     techStack: [
       { icon: FaPython, name: 'Python', color: '#4b8bbe' },
       { icon: SiTensorflow, name: 'TensorFlow', color: '#FF6F00' },
       { icon: SiScikitlearn, name: 'Scikit', color: '#F7931E' },
-      { icon: SiMongodb, name: 'Data/RAG', color: '#a78bfa' },
+      { icon: SiMongodb, name: 'Data/RAG', color: '#c9895b' },
     ],
     capabilities: [
       'RAG & GenAI Pipelines',

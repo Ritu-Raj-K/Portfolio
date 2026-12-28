@@ -5,9 +5,9 @@ import { webProjectsList, appProjectsList, aiMlProjectsList } from '../../data/p
 import './Projects.css';
 
 const categoryMeta = {
-  web: { label: 'Web', icon: FaGlobe, accent: '#38bdf8' },
-  mobile: { label: 'Mobile', icon: FaMobileAlt, accent: '#34d399' },
-  ai: { label: 'AI / ML', icon: FaRobot, accent: '#a78bfa' },
+  web: { label: 'Web', icon: FaGlobe, accent: '#d4a853' },
+  mobile: { label: 'Mobile', icon: FaMobileAlt, accent: '#5fae83' },
+  ai: { label: 'AI / ML', icon: FaRobot, accent: '#c9895b' },
 };
 
 const filters = [
