@@ -31,11 +31,11 @@
   --shadow-glow-pink: 0 0 30px rgba(236, 72, 153, 0.3);
   --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-  --radius-full: 9999px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
 
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
