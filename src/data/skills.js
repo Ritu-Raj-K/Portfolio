@@ -69,8 +69,8 @@ export const skillCategories = [
     skills: [
       { name: "TensorFlow",      icon: "SiTensorflow",   level: 75, color: "#FF6F00" },
       { name: "Scikit-learn",    icon: "SiScikitlearn",  level: 78, color: "#F7931E" },
-      { name: "NumPy",           icon: "SiNumpy",        level: 80, color: "#013243" },
-      { name: "Pandas",          icon: "SiPandas",       level: 80, color: "#150458" },
+      { name: "NumPy",           icon: "SiNumpy",        level: 80, color: "#4dabf7" },
+      { name: "Pandas",          icon: "SiPandas",       level: 80, color: "#a78bfa" },
       { name: "Computer Vision", icon: "FaBrain",        level: 72, color: "#A855F7" },
       { name: "Jupyter",         icon: "SiJupyter",      level: 82, color: "#F37626" },
     ],

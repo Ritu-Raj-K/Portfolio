@@ -4,10 +4,11 @@ export const webProjectsList = [
     appName: "E-Commerce Platform",
     imageUrl: "/img/shopAdda.png",
     description:
-      "A modern e-commerce web application where users can browse products, manage shopping carts, and place orders with a seamless and user-friendly experience.",
+      "A full-stack e-commerce web app for browsing products, managing carts, and placing orders with a smooth checkout flow.",
     visitUrl: "https://shop-adda-pi.vercel.app",
     githubUrl: "https://github.com/Ritu-Raj-K/ShopAddaBackend",
     tags: ["React", "Node.js", "MongoDB"],
+    featured: true,
   },
   {
     name: "Future Focus Classes",
@@ -18,10 +19,11 @@ export const webProjectsList = [
     visitUrl: "https://future-focus-classes.vercel.app",
     githubUrl: "https://github.com/Ritu-Raj-K/Future-Focus-Classes",
     tags: ["React", "Firebase", "CSS"],
+    featured: true,
   },
   {
     name: "Loan Decision Intelligence",
-    appName: "AI-powered loan risk assessment and approval prediction system.",
+    appName: "AI Loan Risk Assessment",
     imageUrl: "/img/Loan Decision Intelligence.png",
     description:
       "An AI-powered loan prediction system that analyzes financial data, assesses risk, and predicts loan approval chances in real time.",
@@ -29,6 +31,7 @@ export const webProjectsList = [
       "https://loan-decision-intelligence.vercel.app/",
     githubUrl: "https://github.com/Ritu-Raj-K/Loan-Decision-Intelligence",
     tags: ["Python", "ML", "Data Science"],
+    featured: true,
   },
   {
     name: "Rituraj's Portfolio",
@@ -39,6 +42,7 @@ export const webProjectsList = [
     visitUrl: "https://riturajk-portfolio.vercel.app",
     githubUrl: "https://github.com/Ritu-Raj-K/Portfolio",
     tags: ["React", "CSS", "Vite"],
+    fit: "cover",
   },
   {
     name: "Click Cart",
@@ -71,46 +75,47 @@ export const webProjectsList = [
       "https://github.com/Ritu-Raj-K/StudentResultManagement",
     githubUrl: "https://github.com/Ritu-Raj-K/StudentResultManagement",
     tags: ["Java", "SQL", "HTML"],
+    fit: "cover",
   },
 ];
 
 export const appProjectsList = [
   {
     name: "Seva Sathi",
-    appName: "A simple and helpful service app for everyday needs.",
+    appName: "Local Services Mobile App",
     imageUrl: "/img/seva_sathi.jpeg",
     description:
       "A service-based mobile app designed to provide users with easy access to essential services through a simple and user-friendly experience.",
     visitUrl:
       "https://play.google.com/store/apps/details?id=com.rituraj.sevamitra",
     githubUrl: "https://github.com/Ritu-Raj-K",
-    tags: ["Fava", "Firebase", "XML", "Android"],
+    tags: ["Java", "Firebase", "XML", "Android"],
   },
   {
     name: "Kirana Store",
-    appName: "Simple and smart grocery shopping experience.",
+    appName: "Grocery Shopping App",
     imageUrl: "/img/shivam_kirana_store.png",
     description:
       "A grocery shopping app for local stores with easy product browsing, order management, and a smooth user experience.",
     visitUrl:
       "https://play.google.com/store/apps/details?id=com.rituraj.shivamkiranastore",
     githubUrl: "https://github.com/Ritu-Raj-K",
-    tags: ["Fava", "Firebase", "XML", "Android"],
+    tags: ["Java", "Firebase", "XML", "Android"],
   },
   {
     name: "Focus Test Series",
-    appName: "Create and manage test papers easily using PDF, images, or manual question entry.",
+    appName: "Test Paper & Quiz Platform",
     imageUrl: "/img/Focus_Test_Series.png",
     description:
       "A test series platform for creating, managing, and attempting tests with PDF, image, and manual question support.",
     visitUrl:
       "https://play.google.com/store/apps/details?id=com.rituraj.focustestseries",
     githubUrl: "https://github.com/Ritu-Raj-K",
-    tags: ["Fava", "Firebase", "XML", "Android"],
+    tags: ["Java", "Firebase", "XML", "Android"],
   },
   {
     name: "Card Matcher Game",
-    appName: "Enjoy card matching gameplay in online and offline modes with friends.",
+    appName: "Online & Offline Memory Game",
     imageUrl: "/img/card_matcher_game_logo.png",
     description:
       "A memory-based card matching game with online and offline modes for fun, challenging, and interactive gameplay.",
@@ -135,7 +140,7 @@ export const appProjectsList = [
 export const aiMlProjectsList = [
   {
     name: "Loan Decision Intelligence",
-    appName: "AI-powered loan risk assessment and approval prediction system.",
+    appName: "AI Loan Risk Assessment",
     imageUrl: "/img/Loan Decision Intelligence.png",
     description:
       "An AI-powered loan prediction system that analyzes financial data, assesses risk, and predicts loan approval chances in real time.",
@@ -146,7 +151,7 @@ export const aiMlProjectsList = [
   },
   {
     name: "Fresh Sense AI",
-    appName: "AI-powered app to detect fruit freshness and predict spoilage.",
+    appName: "Fruit Freshness Detection AI",
     imageUrl: "/img/FreshSenseAi_Logo.png",
     description:
       "AI-powered app that detects fruit freshness and predicts spoilage with remaining shelf life.",
@@ -163,5 +168,6 @@ export const aiMlProjectsList = [
     visitUrl: "https://github.com/Anshii123/Smart-City-Climate-Platform",
     githubUrl: "https://github.com/Anshii123/Smart-City-Climate-Platform",
     tags: ["Machine Learning", "AI", "Web"],
+    fit: "cover",
   },
 ];

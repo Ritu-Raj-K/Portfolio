@@ -189,10 +189,10 @@ input, textarea {
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
+  gap: 7px;
+  padding: 10px 22px;
   border-radius: var(--radius-full);
-  font-size: 0.95rem;
+  font-size: 0.87rem;
   font-weight: 600;
   font-family: var(--font-body);
   background: var(--gradient-cyan-purple);
@@ -200,7 +200,7 @@ input, textarea {
   transition: var(--transition-base);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.25);
+  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.14);
 }
 
 .btn-primary::before {
@@ -212,16 +212,16 @@ input, textarea {
   transition: var(--transition-fast);
 }
 
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 212, 255, 0.4); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 212, 255, 0.25); }
 .btn-primary:hover::before { opacity: 1; }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 13px 32px;
+  gap: 7px;
+  padding: 9px 22px;
   border-radius: var(--radius-full);
-  font-size: 0.95rem;
+  font-size: 0.87rem;
   font-weight: 600;
   font-family: var(--font-body);
   background: transparent;

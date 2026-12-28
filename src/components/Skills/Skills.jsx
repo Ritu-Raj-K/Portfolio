@@ -4,7 +4,7 @@ import {
   FaReact, FaJs, FaHtml5, FaCss3Alt, FaNodeJs, FaPython, FaJava, FaGitAlt,
   FaComments, FaUsers, FaBrain, FaUserTie, FaClock, FaLightbulb, FaGithub,
   FaAws, FaDatabase, FaCubes, FaSyncAlt, FaPalette,
-  FaCode, FaLaptopCode, FaServer, FaMicrochip, FaTools, FaRobot,
+  FaCode, FaLaptopCode, FaServer, FaMicrochip, FaTools, FaRobot, FaLayerGroup,
 } from 'react-icons/fa';
 import {
   SiExpress, SiDjango, SiMongodb, SiMysql, SiFirebase, SiSqlite,
@@ -20,7 +20,7 @@ import './Skills.css';
 const iconMap = {
   FaReact, FaJs, FaHtml5, FaCss3Alt, FaNodeJs, FaPython, FaJava, FaGitAlt,
   FaComments, FaUsers, FaBrain, FaUserTie, FaClock, FaLightbulb, FaSyncAlt,
-  FaPalette, FaGithub, FaAws, FaDatabase, FaCubes,
+  FaPalette, FaGithub, FaAws, FaDatabase, FaCubes, FaLayerGroup,
   FaCode, FaLaptopCode, FaServer, FaMicrochip, FaTools, FaRobot,
   SiExpress, SiDjango, SiMongodb, SiMysql, SiFirebase, SiSqlite, SiC,
   SiCplusplus, SiCodeforces, SiXml, SiPostman, SiAndroid, SiKotlin,
@@ -29,16 +29,27 @@ const iconMap = {
   TbApi, VscVscode,
 };
 
+const getTier = (level) => {
+  if (level >= 88) return 'Expert';
+  if (level >= 80) return 'Advanced';
+  return 'Proficient';
+};
 
-const SkillBar = ({ name, level, color, icon: iconName, animate }) => {
-  const IconComponent = iconMap[iconName] || FaReact;
+const totalSkillsCount = skillCategories.reduce((sum, cat) => sum + cat.skills.length, 0);
+
+const SkillCard = ({ name, level, color, icon: iconName, animate }) => {
+  const IconComponent = iconMap[iconName] || FaCode;
+  const tier = getTier(level);
   return (
-    <div className="skill-card glass-card">
+    <div className="skill-card">
       <div className="skill-card__header">
         <div className="skill-card__icon" style={{ color }}>
-          <IconComponent size={22} />
+          <IconComponent size={17} />
         </div>
-        <span className="skill-card__name">{name}</span>
+        <div className="skill-card__meta">
+          <span className="skill-card__name">{name}</span>
+          <span className="skill-card__tier">{tier}</span>
+        </div>
         <span className="skill-card__pct">{level}%</span>
       </div>
       <div className="skill-card__track">
@@ -46,8 +57,7 @@ const SkillBar = ({ name, level, color, icon: iconName, animate }) => {
           className="skill-card__fill"
           style={{
             width: animate ? `${level}%` : '0%',
-            background: `linear-gradient(90deg, ${color}99, ${color})`,
-            boxShadow: `0 0 12px ${color}55`,
+            background: color,
           }}
         />
       </div>
@@ -56,81 +66,164 @@ const SkillBar = ({ name, level, color, icon: iconName, animate }) => {
 };
 
 const Skills = () => {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState('all');
   const [animate, setAnimate] = useState(false);
   const sectionRef = useRef(null);
 
-  // Observe section entry — trigger animate once visible
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setAnimate(true);
-          // Also make all scroll-reveal children visible
           entry.target.querySelectorAll('.scroll-reveal').forEach((el, i) => {
-            setTimeout(() => el.classList.add('visible'), i * 80);
+            setTimeout(() => el.classList.add('visible'), i * 70);
           });
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
-  // Re-trigger bar animation when tab changes
-  const handleTabChange = (idx) => {
+  const handleTabChange = (key) => {
     setAnimate(false);
-    setActiveTab(idx);
+    setActiveTab(key);
     requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
   };
 
-  const category = skillCategories[activeTab];
+  const selectedCategory =
+    activeTab === 'all' ? null : skillCategories[Number(activeTab)];
+
+  const avgProficiency = selectedCategory
+    ? Math.round(
+        selectedCategory.skills.reduce((sum, s) => sum + s.level, 0) /
+          selectedCategory.skills.length
+      )
+    : null;
 
   return (
     <section id="skills" className="skills section" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
-          <div className="section-tag scroll-reveal">My Expertise</div>
+          <div className="section-tag scroll-reveal">Technical Matrix</div>
           <h2 className="section-title scroll-reveal">
-            Skills & <span>Technologies</span>
+            Skills &amp; <span>Technologies</span>
           </h2>
           <p className="section-subtitle scroll-reveal">
-            A curated set of tools and technologies I use to build robust solutions.
+            A structured overview of languages, frameworks, databases, cloud tools, and engineering fundamentals.
           </p>
         </div>
 
-        {/* Tabs */}
-        <div className="skills__tabs scroll-reveal">
+        {/* Filter Tabs */}
+        <div className="skills__tabs scroll-reveal" role="tablist" aria-label="Skill categories">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'all'}
+            className={`skills__tab ${activeTab === 'all' ? 'skills__tab--active' : ''}`}
+            onClick={() => handleTabChange('all')}
+          >
+            <FaLayerGroup size={13} />
+            <span>Overview</span>
+            <span className="skills__tab-count">{totalSkillsCount}</span>
+          </button>
+
           {skillCategories.map((cat, i) => {
             const TabIcon = iconMap[cat.icon];
+            const isActive = activeTab === String(i);
             return (
               <button
+                type="button"
                 key={cat.title}
-                className={`skills__tab ${activeTab === i ? 'skills__tab--active' : ''}`}
-                onClick={() => handleTabChange(i)}
+                role="tab"
+                aria-selected={isActive}
+                className={`skills__tab ${isActive ? 'skills__tab--active' : ''}`}
+                onClick={() => handleTabChange(String(i))}
               >
-                <span className="skills__tab-icon">
-                  {TabIcon ? <TabIcon size={16} /> : cat.icon}
-                </span>
-                {cat.title}
+                {TabIcon && <TabIcon size={13} />}
+                <span>{cat.title}</span>
+                <span className="skills__tab-count">{cat.skills.length}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Grid — key forces remount when tab changes so cards re-appear */}
-        <div className="skills__grid" key={activeTab}>
-          {category.skills.map((skill, i) => (
-            <div
-              key={skill.name}
-              className="skill-item"
-              style={{ animationDelay: `${i * 0.06}s` }}
-            >
-              <SkillBar {...skill} animate={animate} />
+        {/* View 1 — Scannable Executive Matrix (All Categories) */}
+        {activeTab === 'all' ? (
+          <div className="skills__matrix" key="all">
+            {skillCategories.map((cat, idx) => {
+              const CatIcon = iconMap[cat.icon] || FaCode;
+              return (
+                <article
+                  key={cat.title}
+                  className="skills__group skill-item"
+                  style={{ animationDelay: `${idx * 0.04}s` }}
+                >
+                  <div className="skills__group-head">
+                    <div className="skills__group-title-wrap">
+                      <span className="skills__group-icon">
+                        <CatIcon size={14} />
+                      </span>
+                      <h3 className="skills__group-title">{cat.title}</h3>
+                    </div>
+                    <button
+                      type="button"
+                      className="skills__group-count"
+                      onClick={() => handleTabChange(String(idx))}
+                      title={`View ${cat.title} details`}
+                    >
+                      {cat.skills.length} items
+                    </button>
+                  </div>
+
+                  <div className="skills__group-list">
+                    {cat.skills.map((skill) => {
+                      const IconComponent = iconMap[skill.icon] || FaCode;
+                      return (
+                        <div key={skill.name} className="skills__chip">
+                          <IconComponent size={13} style={{ color: skill.color }} />
+                          <span className="skills__chip-name">{skill.name}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          /* View 2 — Focused Category Proficiency Breakdown */
+          <div className="skills__detail-wrap" key={activeTab}>
+            <div className="skills__detail-bar">
+              <div className="skills__detail-info">
+                <span className="skills__detail-label">Category</span>
+                <span className="skills__detail-value">{selectedCategory.title}</span>
+              </div>
+              <div className="skills__detail-stats">
+                <span>
+                  <strong>{selectedCategory.skills.length}</strong> Skills
+                </span>
+                <span className="skills__detail-sep" />
+                <span>
+                  Avg. <strong>{avgProficiency}%</strong>
+                </span>
+              </div>
             </div>
-          ))}
-        </div>
+
+            <div className="skills__grid">
+              {selectedCategory.skills.map((skill, i) => (
+                <div
+                  key={skill.name}
+                  className="skill-item"
+                  style={{ animationDelay: `${i * 0.05}s` }}
+                >
+                  <SkillCard {...skill} animate={animate} />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,15 +1,58 @@
 import { useEffect, useRef } from 'react';
-import { FaGithub, FaLinkedin, FaInstagram, FaCode, FaMobileAlt, FaServer, FaBrain } from 'react-icons/fa';
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+  FaCode,
+  FaMobileAlt,
+  FaBrain,
+  FaGraduationCap,
+  FaTrophy,
+  FaMapMarkerAlt,
+} from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { SiLeetcode } from 'react-icons/si';
-import { FiDownload, FiMail, FiPhone } from 'react-icons/fi';
+import { FiDownload, FiMail, FiPhone, FiArrowRight } from 'react-icons/fi';
 import './About.css';
 
 const stats = [
-  { value: '15+', label: 'Projects Built', icon: FaCode },
-  { value: '6+', label: 'Apps Published', icon: FaMobileAlt },
-  { value: '2+', label: 'Years of Experience', icon: FaServer },
-  { value: '10+', label: 'Technologies', icon: FaGithub },
+  { num: '15', label: 'Projects Delivered' },
+  { num: '6', label: 'Apps Published' },
+  { num: '2', label: 'Years Experience' },
+  { num: '10', label: 'Core Technologies' },
+];
+
+const pillars = [
+  {
+    icon: FaCode,
+    title: 'Full-Stack Web',
+    detail: 'React, Node.js, FastAPI, Django & SQL/NoSQL',
+  },
+  {
+    icon: FaMobileAlt,
+    title: 'Mobile Engineering',
+    detail: 'Android (Java/XML), Flutter & Firebase',
+  },
+  {
+    icon: FaBrain,
+    title: 'AI & Automation',
+    detail: 'ML, RAG pipelines & LLM integration',
+  },
+];
+
+const highlights = [
+  { title: '1st Place', meta: "Hack O'Clock 2.0 · GDG IILM" },
+  { title: '2nd Runner-Up', meta: 'Hacknovate 7.0 · Solve Sphere' },
+  { title: '2nd Position', meta: 'Techfolio · ABESIT' },
+  { title: 'Top 21%', meta: 'Python & DSA Assessment' },
+];
+
+const socials = [
+  { icon: FaGithub, href: 'https://github.com/Ritu-Raj-K', label: 'GitHub' },
+  { icon: FaLinkedin, href: 'https://www.linkedin.com/in/ritu-raj-k/', label: 'LinkedIn' },
+  { icon: SiLeetcode, href: 'https://leetcode.com/u/Ritu-Raj-K/', label: 'LeetCode' },
+  { icon: FaXTwitter, href: 'https://x.com/Raj_Ritu_Kumar', label: 'X (Twitter)' },
+  { icon: FaInstagram, href: 'https://www.instagram.com/raj.ritu.kumar', label: 'Instagram' },
 ];
 
 const About = () => {
@@ -21,16 +64,20 @@ const About = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.querySelectorAll('.scroll-reveal').forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 100);
+              setTimeout(() => el.classList.add('visible'), i * 70);
             });
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
+
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section id="about" className="about section" ref={sectionRef}>
@@ -38,108 +85,172 @@ const About = () => {
         <div className="section-header">
           <div className="section-tag scroll-reveal">About Me</div>
           <h2 className="section-title scroll-reveal">
-            Who I <span>Am</span>
+            Building Reliable <span>Digital Products</span>
           </h2>
+          <p className="section-subtitle scroll-reveal">
+            Full-Stack Developer, Android Engineer, and AI/ML practitioner focused on clean architecture and measurable impact.
+          </p>
         </div>
 
+        {/* Row 1 — Balanced 2-Column Executive Layout */}
         <div className="about__grid">
-          {/* Left — Avatar */}
-          <div className="about__avatar-wrap scroll-reveal">
-            <div className="about__avatar-glow" />
-            <div className="about__avatar">
-              <div className="about__avatar-initials">RK</div>
-              <div className="about__avatar-ring about__avatar-ring--1" />
-              <div className="about__avatar-ring about__avatar-ring--2" />
-            </div>
-            {/* Floating badges */}
-            <div className="about__float-badge about__float-badge--tl">
-              <FaCode size={16} />
-              <span>Full Stack</span>
-            </div>
-            <div className="about__float-badge about__float-badge--tr">
-              <FaBrain size={16} />
-              <span>AI / ML</span>
-            </div>
-            <div className="about__float-badge about__float-badge--br">
-              <FaMobileAlt size={16} />
-              <span>Mobile Dev</span>
-            </div>
-          </div>
+          {/* Left — Identity & Contact Card */}
+          <aside className="about__profile scroll-reveal">
+            <div className="about__profile-top">
+              <div className="about__profile-head">
+                <div className="about__photo-box">
+                  <img
+                    src="/img/rituraj.jpeg"
+                    alt="Rituraj Kumar"
+                    className="about__photo"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'flex';
+                    }}
+                  />
+                  <div className="about__photo-fallback">RK</div>
+                </div>
+                <div className="about__profile-meta">
+                  <h3 className="about__profile-name">Rituraj Kumar</h3>
+                  <p className="about__profile-role">Full Stack Developer · AI/ML</p>
+                  <span className="about__status">Open to Opportunities</span>
+                </div>
+              </div>
 
-          {/* Right — Info */}
-          <div className="about__info">
-            <p className="about__greeting scroll-reveal">Hello World! 👋</p>
-            <h3 className="about__name scroll-reveal">I'm Rituraj Kumar</h3>
-            <p className="about__bio scroll-reveal">
-              A passionate <strong>Full-Stack Developer (MERN)</strong>, <strong>Android App Developer</strong>, and <strong>AI/ML enthusiast</strong> from India.
-              I love transforming ideas into real, impactful digital products — whether it's an elegant web
-              application, a native Android app, or an intelligent AI-powered system.
-            </p>
-            <p className="about__bio scroll-reveal" style={{ marginTop: 12 }}>
-              With expertise spanning the <strong>MERN Stack, Java/XML Android development, Python, and TensorFlow</strong>, I bring a holistic
-              approach to every project — clean code, intuitive UI, and optimal performance.
-              I'm always eager to learn new technologies and tackle challenging problems.
-            </p>
+              {/* Education */}
+              <div className="about__edu">
+                <div className="about__block-label">
+                  <FaGraduationCap size={12} /> Education
+                </div>
+                <p className="about__edu-degree">B.Tech — Computer Science / AI</p>
+                <p className="about__edu-school">ABES Institute of Technology, AKTU</p>
+                <p className="about__edu-year">2023 – 2027 · Ghaziabad, UP</p>
+              </div>
 
-            {/* Info grid */}
-            <div className="about__details scroll-reveal">
-              <div className="about__detail">
-                <span className="about__detail-label">Email</span>
-                <a href="mailto:riturajkumar.dev@gmail.com" className="about__detail-value about__detail-link">
-                  <FiMail size={14} /> riturajkumar.dev@gmail.com
-                </a>
-              </div>
-              <div className="about__detail">
-                <span className="about__detail-label">Phone</span>
-                <a href="tel:+919507091174" className="about__detail-value about__detail-link">
-                  <FiPhone size={14} /> +91 9507091174
-                </a>
-              </div>
-              <div className="about__detail">
-                <span className="about__detail-label">Location</span>
-                <span className="about__detail-value">India 🇮🇳</span>
-              </div>
-              <div className="about__detail">
-                <span className="about__detail-label">Availability</span>
-                <span className="about__detail-value about__detail-available">Open to Opportunities</span>
+              {/* Contact Details */}
+              <div className="about__details">
+                <div className="about__detail">
+                  <span className="about__detail-label">
+                    <FiMail size={12} /> Email
+                  </span>
+                  <a href="mailto:riturajkumar.dev@gmail.com" className="about__detail-link">
+                    riturajkumar.dev@gmail.com
+                  </a>
+                </div>
+                <div className="about__detail">
+                  <span className="about__detail-label">
+                    <FiPhone size={12} /> Phone
+                  </span>
+                  <a href="tel:+919507091174" className="about__detail-link">
+                    +91 9507091174
+                  </a>
+                </div>
+                <div className="about__detail">
+                  <span className="about__detail-label">
+                    <FaMapMarkerAlt size={12} /> Location
+                  </span>
+                  <span className="about__detail-value">Ghaziabad, UP, India</span>
+                </div>
               </div>
             </div>
 
-            {/* Socials + CTA */}
-            <div className="about__actions scroll-reveal">
+            {/* Pinned Social Footer */}
+            <div className="about__profile-foot">
+              <span className="about__block-label" style={{ marginBottom: 0 }}>Connect</span>
+              <div className="about__socials">
+                {socials.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about__social"
+                    aria-label={label}
+                    title={label}
+                  >
+                    <Icon size={14} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          {/* Right — Executive Summary Card (exact matching height) */}
+          <div className="about__summary-card scroll-reveal">
+            <div className="about__summary-top">
+              <div className="about__summary-head">
+                <h3 className="about__heading">Executive Summary</h3>
+                <span className="about__edition">Profile · 2026</span>
+              </div>
+
+              <p className="about__bio">
+                I specialize in designing and delivering production-ready web, mobile, and AI-enabled applications using{' '}
+                <strong>React.js, Node.js, Python, FastAPI, Django, and Android (Java/Flutter)</strong>. My work spans
+                end-to-end engineering — from database architecture and secure <strong>JWT/RBAC APIs</strong> to
+                responsive interfaces and cloud deployment.
+              </p>
+              <p className="about__bio">
+                Through internships with <strong>Infosys Springboard</strong> and <strong>1M1B (AICTE &amp; IBM)</strong>,
+                I have built intelligent contract analysis and sustainability AI systems incorporating <strong>RAG,
+                automated testing, Docker, AWS, and CI/CD</strong> workflows.
+              </p>
+
+              {/* Core Pillars */}
+              <div className="about__pillars">
+                {pillars.map(({ icon: Icon, title, detail }) => (
+                  <div key={title} className="about__pillar">
+                    <div className="about__pillar-head">
+                      <span className="about__pillar-icon">
+                        <Icon size={13} />
+                      </span>
+                      <h4 className="about__pillar-title">{title}</h4>
+                    </div>
+                    <p className="about__pillar-detail">{detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Pinned Actions Footer */}
+            <div className="about__actions">
               <a
                 href="/Resume_Rituraj_Kumar.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
-                <FiDownload /> Download Resume
+                <FiDownload size={14} /> View / Download Resume
               </a>
-              <div className="about__socials">
-                {[
-                  { icon: FaGithub, href: 'https://github.com/Ritu-Raj-K' },
-                  { icon: FaLinkedin, href: 'https://www.linkedin.com/in/ritu-raj-k/' },
-                  { icon: SiLeetcode, href: 'https://leetcode.com/u/Ritu-Raj-K/' },
-                  { icon: FaXTwitter, href: 'https://x.com/Raj_Ritu_Kumar' },
-                  { icon: FaInstagram, href: 'https://www.instagram.com/raj.ritu.kumar' },
-                ].map(({ icon: Icon, href }) => (
-                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="about__social">
-                    <Icon size={18} />
-                  </a>
-                ))}
-              </div>
+              <button type="button" onClick={scrollToContact} className="btn-secondary">
+                Get in Touch <FiArrowRight size={14} />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="about__stats scroll-reveal">
-          {stats.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="about__stat glass-card">
-              <div className="about__stat-icon">
-                <Icon size={24} />
+        {/* Row 2 — Full-Width Achievements Strip */}
+        <div className="about__achievements scroll-reveal">
+          <div className="about__achievements-label">
+            <FaTrophy size={12} /> Key Achievements
+          </div>
+          <div className="about__highlights">
+            {highlights.map(({ title, meta }) => (
+              <div key={meta} className="about__highlight">
+                <span className="about__highlight-title">{title}</span>
+                <span className="about__highlight-meta">{meta}</span>
               </div>
-              <div className="about__stat-value">{value}</div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 3 — Architectural Single-Bar KPI Strip */}
+        <div className="about__stats-bar scroll-reveal">
+          {stats.map(({ num, label }) => (
+            <div key={label} className="about__stat-cell">
+              <div className="about__stat-value">
+                {num}
+                <span className="about__stat-plus">+</span>
+              </div>
               <div className="about__stat-label">{label}</div>
             </div>
           ))}

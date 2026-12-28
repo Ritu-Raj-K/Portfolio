@@ -1,94 +1,113 @@
 import { useRef, useEffect } from 'react';
 import {
-  FaReact, FaNodeJs, FaJava, FaPython, FaDatabase, FaAndroid,
-  FaGlobe, FaMobileAlt, FaRobot
+  FaReact,
+  FaNodeJs,
+  FaJava,
+  FaPython,
+  FaDatabase,
+  FaGlobe,
+  FaMobileAlt,
+  FaRobot,
+  FaShieldAlt,
+  FaCogs,
+  FaCloudUploadAlt,
 } from 'react-icons/fa';
-import { SiMongodb, SiExpress, SiAndroid, SiKotlin, SiTensorflow, SiScikitlearn, SiNumpy } from 'react-icons/si';
-import { FiArrowRight } from 'react-icons/fi';
+import {
+  SiMongodb,
+  SiPostgresql,
+  SiFastapi,
+  SiAndroid,
+  SiFlutter,
+  SiTensorflow,
+  SiScikitlearn,
+  SiDocker,
+} from 'react-icons/si';
+import { FiCheck, FiArrowRight } from 'react-icons/fi';
 import './Expertise.css';
 
 const expertiseData = [
   {
-    id: 'mern',
+    id: 'fullstack',
+    index: '01',
     icon: FaGlobe,
-    title: 'MERN Stack',
-    subtitle: 'Full Stack Web Development',
-    gradient: 'linear-gradient(135deg, #00d4ff22 0%, #7c3aed22 100%)',
-    borderColor: 'rgba(0, 212, 255, 0.25)',
-    glowColor: 'rgba(0, 212, 255, 0.12)',
-    accentColor: '#00d4ff',
+    title: 'Full-Stack Web',
+    subtitle: 'MERN · Python & FastAPI',
+    accentColor: '#38bdf8',
     description:
-      'End-to-end web applications using MongoDB, Express.js, React, and Node.js. From responsive frontends to scalable RESTful APIs and database design.',
+      'Architecting responsive, production-ready web platforms with secure REST APIs, relational/NoSQL databases, and scalable cloud deployments.',
     techStack: [
-      { icon: SiMongodb,  name: 'MongoDB',    color: '#47A248' },
-      { icon: SiExpress,  name: 'Express.js', color: '#ffffff' },
-      { icon: FaReact,    name: 'React',      color: '#61DAFB' },
-      { icon: FaNodeJs,   name: 'Node.js',    color: '#339933' },
+      { icon: FaReact, name: 'React', color: '#61DAFB' },
+      { icon: FaNodeJs, name: 'Node.js', color: '#68a063' },
+      { icon: SiFastapi, name: 'FastAPI', color: '#009688' },
+      { icon: SiPostgresql, name: 'PostgreSQL', color: '#60a5fa' },
     ],
-    highlights: [
-      'REST API Design',
-      'JWT Authentication',
-      'Real-time with Socket.io',
-      'Vercel / Render Deploy',
-      'MongoDB Atlas',
-      'React Hooks & Context',
+    capabilities: [
+      'RESTful API Design',
+      'JWT & RBAC Security',
+      'PostgreSQL & MongoDB',
+      'Admin & Analytics UI',
+      'Pytest / Jest Testing',
+      'Docker & AWS Deploy',
     ],
-    projects: '6+ Web Projects',
+    metric: '7+ Web Projects',
   },
   {
-    id: 'android',
+    id: 'mobile',
+    index: '02',
     icon: FaMobileAlt,
-    title: 'Android App Dev',
-    subtitle: 'Native Android — Java & XML',
-    gradient: 'linear-gradient(135deg, #3ddc8422 0%, #00c85322 100%)',
-    borderColor: 'rgba(61, 220, 132, 0.25)',
-    glowColor: 'rgba(61, 220, 132, 0.1)',
-    accentColor: '#3DDC84',
+    title: 'Mobile Engineering',
+    subtitle: 'Android (Java/XML) · Flutter',
+    accentColor: '#34d399',
     description:
-      'Native Android applications using Java and XML layouts. Published apps on Google Play Store with features like real-time sync, offline support, and clean UI design.',
+      'Building reliable native Android and cross-platform Flutter applications with real-time Firebase sync, offline persistence, and clean UX.',
     techStack: [
-      { icon: FaJava,     name: 'Java',     color: '#007396' },
-      { icon: SiAndroid,  name: 'Android',  color: '#3DDC84' },
-      { icon: SiKotlin,   name: 'Kotlin',   color: '#7F52FF' },
-      { icon: FaDatabase, name: 'SQLite',   color: '#003B57' },
+      { icon: FaJava, name: 'Java', color: '#f89820' },
+      { icon: SiAndroid, name: 'Android', color: '#3DDC84' },
+      { icon: SiFlutter, name: 'Flutter', color: '#54C5F8' },
+      { icon: FaDatabase, name: 'Firebase', color: '#FFCA28' },
     ],
-    highlights: [
+    capabilities: [
       'Google Play Published',
-      'Firebase Integration',
-      'Room Database / SQLite',
-      'Material Design 3',
-      'Retrofit & OkHttp',
-      'Online / Offline Modes',
+      'Firebase Auth & Sync',
+      'Offline-First Storage',
+      'Material Design UI',
+      'Multiplayer State',
+      'API Integration',
     ],
-    projects: '4+ Play Store Apps',
+    metric: '6+ Published Apps',
   },
   {
     id: 'aiml',
+    index: '03',
     icon: FaRobot,
-    title: 'AI / ML',
-    subtitle: 'Machine Learning & Computer Vision',
-    gradient: 'linear-gradient(135deg, #a855f722 0%, #ec489922 100%)',
-    borderColor: 'rgba(168, 85, 247, 0.25)',
-    glowColor: 'rgba(168, 85, 247, 0.1)',
-    accentColor: '#a855f7',
+    title: 'AI / ML Systems',
+    subtitle: 'Predictive ML · RAG & LLMs',
+    accentColor: '#a78bfa',
     description:
-      'Building intelligent systems using Python, TensorFlow, and Scikit-learn. Specializing in computer vision, predictive modeling, and deploying ML APIs with Django/Flask.',
+      'Designing intelligent applications powered by supervised ML, computer vision, and RAG frameworks — deployed end-to-end via fast web APIs.',
     techStack: [
-      { icon: FaPython,       name: 'Python',      color: '#3776AB' },
-      { icon: SiTensorflow,   name: 'TensorFlow',  color: '#FF6F00' },
-      { icon: SiScikitlearn,  name: 'Scikit-learn',color: '#F7931E' },
-      { icon: SiNumpy,        name: 'NumPy',       color: '#4dabf7' },
+      { icon: FaPython, name: 'Python', color: '#4b8bbe' },
+      { icon: SiTensorflow, name: 'TensorFlow', color: '#FF6F00' },
+      { icon: SiScikitlearn, name: 'Scikit', color: '#F7931E' },
+      { icon: SiMongodb, name: 'Data/RAG', color: '#a78bfa' },
     ],
-    highlights: [
-      'Computer Vision (OpenCV)',
-      'Predictive Modeling',
-      'Model Deployment (API)',
-      'Data Analysis & Pandas',
-      'Neural Networks',
-      'Kaggle & Research Projects',
+    capabilities: [
+      'RAG & GenAI Pipelines',
+      'Supervised Modeling',
+      'Computer Vision',
+      'NLP Contract Parsing',
+      'FastAPI Model Serving',
+      'Data Preprocessing',
     ],
-    projects: '2+ AI Projects',
+    metric: '3+ AI Solutions',
   },
+];
+
+const practices = [
+  { icon: FaShieldAlt, title: 'Auth & Security', detail: 'JWT, RBAC & encrypted workflows' },
+  { icon: FaCogs, title: 'API Architecture', detail: 'Modular REST APIs & clean schemas' },
+  { icon: SiDocker, title: 'DevOps & Testing', detail: 'Docker, Git workflows, Pytest & Jest' },
+  { icon: FaCloudUploadAlt, title: 'Cloud Deployment', detail: 'AWS, Vercel, Render & CI/CD' },
 ];
 
 const Expertise = () => {
@@ -100,10 +119,10 @@ const Expertise = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.querySelectorAll('.scroll-reveal').forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 120);
+              setTimeout(() => el.classList.add('visible'), i * 80);
             });
             entry.target.querySelectorAll('.exp-card').forEach((el, i) => {
-              setTimeout(() => el.classList.add('exp-card--visible'), i * 150);
+              setTimeout(() => el.classList.add('exp-card--visible'), i * 110);
             });
           }
         });
@@ -114,6 +133,10 @@ const Expertise = () => {
     return () => observer.disconnect();
   }, []);
 
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section id="expertise" className="expertise section" ref={sectionRef}>
       <div className="expertise__bg-orb expertise__bg-orb--1" />
@@ -121,70 +144,91 @@ const Expertise = () => {
 
       <div className="container">
         <div className="section-header">
-          <div className="section-tag scroll-reveal">What I Do</div>
+          <div className="section-tag scroll-reveal">Capabilities</div>
           <h2 className="section-title scroll-reveal">
-            My <span>Expertise</span>
+            Core <span>Expertise</span>
           </h2>
           <p className="section-subtitle scroll-reveal">
-            Three core domains where I build real, production-ready solutions.
+            Three specialized engineering domains where I architect, build, and ship production-grade software.
           </p>
         </div>
 
         <div className="expertise__grid">
-          {expertiseData.map((item) => (
-            <div
-              key={item.id}
-              className="exp-card glass-card"
-              style={{
-                '--card-gradient': item.gradient,
-                '--card-border': item.borderColor,
-                '--card-glow': item.glowColor,
-                '--card-accent': item.accentColor,
-              }}
-            >
-              {/* Top section */}
-              <div className="exp-card__header">
-                <div className="exp-card__emoji-wrap">
-                  <span className="exp-card__emoji">
-                    {item.icon ? <item.icon size={26} /> : item.emoji}
-                  </span>
-                  <div className="exp-card__emoji-glow" />
+          {expertiseData.map((item) => {
+            const DomainIcon = item.icon;
+            return (
+              <article
+                key={item.id}
+                className="exp-card glass-card"
+                style={{ '--card-accent': item.accentColor }}
+              >
+                {/* Header */}
+                <div className="exp-card__header">
+                  <div className="exp-card__icon-box">
+                    <DomainIcon size={18} />
+                  </div>
+                  <div className="exp-card__header-info">
+                    <h3 className="exp-card__title">{item.title}</h3>
+                    <p className="exp-card__subtitle">{item.subtitle}</p>
+                  </div>
+                  <span className="exp-card__index">{item.index}</span>
                 </div>
-                <div className="exp-card__header-info">
-                  <h3 className="exp-card__title">{item.title}</h3>
-                  <p className="exp-card__subtitle">{item.subtitle}</p>
+
+                {/* Description */}
+                <p className="exp-card__desc">{item.description}</p>
+
+                {/* Uniform 4-column Tech Stack */}
+                <div className="exp-card__section">
+                  <span className="exp-card__label">Primary Stack</span>
+                  <div className="exp-card__tech-grid">
+                    {item.techStack.map(({ icon: Icon, name, color }) => (
+                      <div key={name} className="exp-card__tech-item" title={name}>
+                        <Icon size={17} style={{ color }} />
+                        <span className="exp-card__tech-name">{name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Description */}
-              <p className="exp-card__desc">{item.description}</p>
-
-              {/* Tech stack icons */}
-              <div className="exp-card__tech">
-                <span className="exp-card__tech-label">Tech Stack</span>
-                <div className="exp-card__tech-icons">
-                  {item.techStack.map(({ icon: Icon, name, color }) => (
-                    <div key={name} className="exp-card__tech-icon" title={name}>
-                      <Icon size={22} style={{ color }} />
-                      <span className="exp-card__tech-name">{name}</span>
-                    </div>
-                  ))}
+                {/* Clean 2-column Capability Checklist */}
+                <div className="exp-card__section exp-card__section--grow">
+                  <span className="exp-card__label">Key Capabilities</span>
+                  <ul className="exp-card__list">
+                    {item.capabilities.map((cap) => (
+                      <li key={cap} className="exp-card__list-item">
+                        <FiCheck size={12} />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
 
-              {/* Highlights */}
-              <div className="exp-card__highlights">
-                {item.highlights.map((h) => (
-                  <span key={h} className="exp-card__highlight">
-                    <FiArrowRight size={11} /> {h}
-                  </span>
-                ))}
-              </div>
+                {/* Footer */}
+                <div className="exp-card__footer">
+                  <span className="exp-card__metric">{item.metric}</span>
+                  <button
+                    type="button"
+                    className="exp-card__link"
+                    onClick={scrollToProjects}
+                  >
+                    View Work <FiArrowRight size={13} />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
 
-              {/* Footer */}
-              <div className="exp-card__footer">
-                <span className="exp-card__projects">{item.projects}</span>
-                <div className="exp-card__divider" />
+        {/* Cross-Cutting Engineering Standards Strip */}
+        <div className="expertise__practices scroll-reveal">
+          {practices.map(({ icon: Icon, title, detail }) => (
+            <div key={title} className="expertise__practice">
+              <div className="expertise__practice-icon">
+                <Icon size={15} />
+              </div>
+              <div className="expertise__practice-copy">
+                <h4 className="expertise__practice-title">{title}</h4>
+                <p className="expertise__practice-detail">{detail}</p>
               </div>
             </div>
           ))}
