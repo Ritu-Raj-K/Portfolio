@@ -326,17 +326,88 @@
 @media (max-width: 680px) {
   .expertise__grid {
     grid-template-columns: 1fr;
-  }
-
-  .expertise__practices {
-    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
   .exp-card {
-    padding: 18px;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .exp-card__header {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .exp-card__icon-box {
+    width: 32px;
+    height: 32px;
+  }
+
+  .exp-card__title {
+    font-size: 0.96rem;
+  }
+
+  .exp-card__subtitle {
+    font-size: 0.63rem;
+  }
+
+  .exp-card__desc {
+    font-size: 0.77rem;
+    line-height: 1.54;
+  }
+
+  .exp-card__tech-item {
+    padding: 6px 2px;
+    gap: 4px;
+  }
+
+  .exp-card__tech-name {
+    font-size: 0.58rem;
   }
 
   .exp-card__list {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px 8px;
+  }
+
+  .exp-card__list-item {
+    font-size: 0.69rem;
+    gap: 4px;
+  }
+
+  .exp-card__footer {
+    padding-top: 10px;
+  }
+
+  .exp-card__metric,
+  .exp-card__link {
+    font-size: 0.7rem;
+  }
+
+  .expertise__practices {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .expertise__practice {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .expertise__practice-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .expertise__practice-title {
+    font-size: 0.74rem;
+  }
+
+  .expertise__practice-detail {
+    font-size: 0.65rem;
   }
 }

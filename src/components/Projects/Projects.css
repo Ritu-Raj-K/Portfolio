@@ -341,12 +341,98 @@
 
 /* ─── Responsive ────────────────────────────────── */
 @media (max-width: 680px) {
-  .projects__grid {
-    grid-template-columns: 1fr;
+  .projects__filters {
+    gap: 5px;
+    margin-bottom: 18px;
   }
 
   .projects__filter {
-    padding: 6px 11px;
+    padding: 5px 9px;
+    font-size: 0.69rem;
+    gap: 5px;
+  }
+
+  .projects__filter-count {
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.6rem;
+    padding: 0 4px;
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-card__img-wrap {
+    height: 150px;
+  }
+
+  .project-card__img--contain {
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+  }
+
+  .project-card__index,
+  .project-card__cat-badge {
+    top: 8px;
+    font-size: 0.59rem;
+    padding: 2px 6px;
+  }
+
+  .project-card__index {
+    left: 8px;
+  }
+
+  .project-card__cat-badge {
+    right: 8px;
+  }
+
+  .project-card__body {
+    padding: 12px;
+  }
+
+  .project-card__app-name {
+    font-size: 0.61rem;
+  }
+
+  .project-card__featured {
+    font-size: 0.57rem;
+    padding: 1px 5px;
+  }
+
+  .project-card__name {
+    font-size: 0.96rem;
+    margin-bottom: 5px;
+  }
+
+  .project-card__desc {
     font-size: 0.74rem;
+    line-height: 1.5;
+    margin-bottom: 9px;
+  }
+
+  .project-card__tags {
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+
+  .project-card__tag {
+    font-size: 0.61rem;
+    padding: 2px 5px;
+  }
+
+  .project-card__footer {
+    padding-top: 9px;
+    gap: 6px;
+  }
+
+  .project-card__btn {
+    padding: 6px 8px;
+    font-size: 0.69rem;
+  }
+
+  .projects__github-cta {
+    margin-top: 26px;
   }
 }

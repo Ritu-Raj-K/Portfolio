@@ -321,26 +321,104 @@
 }
 
 @media (max-width: 600px) {
-  .skills__matrix {
-    grid-template-columns: 1fr;
-  }
-
   .skills__tabs {
     gap: 5px;
+    margin-bottom: 18px;
   }
 
   .skills__tab {
-    padding: 6px 9px;
-    font-size: 0.72rem;
+    padding: 5px 8px;
+    font-size: 0.68rem;
+    gap: 4px;
+  }
+
+  .skills__tab-count {
+    font-size: 0.59rem;
+    padding: 1px 4px;
+  }
+
+  .skills__matrix {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .skills__group {
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .skills__group-head {
+    padding-bottom: 7px;
+    gap: 6px;
+  }
+
+  .skills__group-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .skills__group-title {
+    font-size: 0.78rem;
+  }
+
+  .skills__group-count {
+    font-size: 0.59rem;
+  }
+
+  .skills__group-list {
+    gap: 4px;
+  }
+
+  .skills__chip {
+    padding: 3px 6px;
+    font-size: 0.64rem;
+    gap: 4px;
   }
 
   .skills__grid {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .skill-card {
+    padding: 11px 12px;
+  }
+
+  .skill-card__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .skill-card__name {
+    font-size: 0.78rem;
+  }
+
+  .skill-card__tier {
+    font-size: 0.6rem;
+  }
+
+  .skill-card__pct {
+    font-size: 0.72rem;
   }
 
   .skills__detail-bar {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .skills__detail-value {
+    font-size: 0.86rem;
+  }
+
+  .skills__detail-stats {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .skills__matrix {
+    grid-template-columns: 1fr;
   }
 }

@@ -358,41 +358,112 @@
 }
 
 @media (max-width: 600px) {
+  .exp-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 18px;
+  }
+
+  .exp-stat-cell {
+    padding: 10px 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .exp-stat-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .exp-stat-cell:nth-child(3),
+  .exp-stat-cell:nth-child(4) {
+    border-bottom: none;
+  }
+
+  .exp-stat-value {
+    font-size: 1.18rem;
+  }
+
+  .exp-stat-unit {
+    font-size: 0.78rem;
+  }
+
+  .exp-stat-label {
+    font-size: 0.57rem;
+    letter-spacing: 0.07em;
+  }
+
+  .exp-timeline {
+    gap: 14px;
+  }
+
   .exp-timeline__line {
-    left: 13px;
+    left: 11px;
   }
 
   .exp-item {
-    padding-left: 38px;
+    padding-left: 32px;
   }
 
   .exp-item__node {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
+    top: 14px;
+  }
+
+  .exp-item__node svg {
+    width: 10px;
+    height: 10px;
   }
 
   .exp-item__card {
-    padding: 16px;
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .exp-item__header {
+    padding-bottom: 10px;
+    gap: 8px;
   }
 
   .exp-item__role {
-    font-size: 1.04rem;
+    font-size: 0.94rem;
+  }
+
+  .exp-item__company {
+    font-size: 0.76rem;
+  }
+
+  .exp-item__date {
+    font-size: 0.67rem;
+    padding: 3px 7px;
   }
 
   .exp-item__project {
     align-items: flex-start;
+    padding: 7px 9px;
+    font-size: 0.72rem;
   }
 
-  .exp-stats-bar {
-    grid-template-columns: 1fr;
+  .exp-item__points {
+    gap: 6px;
   }
 
-  .exp-stat-cell {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  .exp-item__point {
+    padding-left: 12px;
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
 
-  .exp-stat-cell:last-child {
-    border-bottom: none;
+  .exp-item__footer {
+    padding-top: 10px;
+    gap: 10px;
+  }
+
+  .exp-item__tech-tag {
+    font-size: 0.61rem;
+    padding: 2px 6px;
+  }
+
+  .exp-item__action {
+    font-size: 0.7rem;
   }
 }

@@ -320,11 +320,42 @@
 }
 
 @media (max-width: 480px) {
+  .navbar__container {
+    height: 56px;
+    padding: 0 14px;
+  }
+
+  .navbar__logo-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
   .navbar__logo-sub {
     display: none;
   }
 
   .navbar__logo-name {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
+  }
+
+  .navbar__hamburger {
+    width: 32px;
+    height: 32px;
+  }
+
+  .navbar__mobile-inner {
+    padding: 10px 14px 14px;
+  }
+
+  .navbar__mobile-link {
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+
+  .navbar__mobile-resume,
+  .navbar__mobile-cta {
+    padding: 8px 10px;
+    font-size: 0.78rem;
   }
 }
